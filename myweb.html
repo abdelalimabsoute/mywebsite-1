@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Projet Pomodoro</title>
+    <style>
+    body {
+    background-color: rgb(50,50 ,50 ); 
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.container {
+    background-color: black; 
+    width: 300px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 2px solid blue; 
+    border-radius: 10px;
+}
+
+#status {
+    color:blue;
+}
+
+#timer {
+    font-size: 60px;
+    font-weight: bold;
+    display: block;
+    margin: 20px 0;
+}
+
+button {
+    background-color: white;
+    color: black;
+    border: none;
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: blue;
+    color: white;
+}
+
+#reset {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="status">Work Time!!</h1>
+
+        <div class="clock">
+            <span id="timer">30:00</span>
+        </div>
+
+        <div class="buttons">
+            <button id="start" onclick="start()">Start</button>
+            <button id="pause" onclick="pause()">Pause</button>
+            <button id="reset" onclick="reset()">Reset</button>
+        </div>
+
+        <p>Réalisé par: Abdelali Mabsoute</p>
+    </div>
+    <script>
+    var secondsLeft = 25 * 60; 
+    var timer;
+
+function start() {
+    if (!timer) {
+        timer = setInterval(updateTimer, 1000);
+    }
+}
+
+function updateTimer() {
+    if (secondsLeft > 0) {
+        secondsLeft = secondsLeft - 1;
+
+        var min = Math.floor(secondsLeft / 60);
+        var sec = secondsLeft % 60;
+
+        if (sec < 10) {
+            document.getElementById("timer").innerHTML = min + ":0" + sec;
+        } else {
+            document.getElementById("timer").innerHTML = min + ":" + sec;
+        }
+    } else {
+        clearInterval(timer);
+        timer = null;
+        alert("Time is finished!");
+    }
+}
+
+function pause() {
+    clearInterval(timer);
+    timer = null;
+}
+
+function reset() {
+    clearInterval(timer);
+    timer = null;
+    secondsLeft = 25 * 60;
+    document.getElementById("timer").innerHTML = "25:00";
+    document.getElementById("status").innerHTML = "Work Time!";
+}
+</script>
+</body>
+</html>
